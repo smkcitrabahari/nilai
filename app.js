@@ -2193,12 +2193,12 @@ function pastikanKontrolPiagamDiTabCetak() {
           </div>
           <div>
             <label class="block text-[11px] font-bold text-amber-950 mb-1">Tempat &amp; Tanggal Piagam</label>
-            <input type="text" id="inputTanggalPiagam" value="Wakatobi, 19 Desember 2026" oninput="renderPiagamJuaraDariPanel()"
+            <input type="text" id="inputTanggalPiagam" value="Mandati II, 19 Desember 2026" oninput="renderPiagamJuaraDariPanel()"
               class="border border-amber-300 bg-white rounded-lg px-3 py-1.5 text-xs font-medium min-w-[195px]" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-amber-950 mb-1">Nomor Sertifikat</label>
-            <input type="text" id="inputNomorPiagam" value="421.5/100/SMKN.1-WKTB/XII/2026" oninput="renderPiagamJuaraDariPanel()"
+            <input type="text" id="inputNomorPiagam" value="421.5/087/SMKCBW/XII/2026" oninput="renderPiagamJuaraDariPanel()"
               class="border border-amber-300 bg-white rounded-lg px-3 py-1.5 text-xs font-medium min-w-[215px]" />
           </div>
           <div class="flex items-center gap-2">
