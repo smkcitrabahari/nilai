@@ -1,4 +1,4 @@
-// app.js - Logika Utama Aplikasi E-Nilai / E-Rapor Kurikulum Merdeka SMKN 1 Wakatobi
+// app.js - Logika Utama Aplikasi E-Nilai / E-Rapor Kurikulum Merdeka SMK Citra Bahari Wakatobi
 const state = {
   user: null,
   siswa: [],
