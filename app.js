@@ -4579,3 +4579,62 @@ cariNilaiSiswaUntukMapel = function (tahun, semester, kelas, nisn, kodeMapel, na
     sembunyikan();
   };
 })();
+// ================= SET JURUSAN TUNGGAL PIAGAM SMK CITRA BAHARI WAKATOBI =================
+(function initJurusanTunggalPiagamCitraBahari() {
+  const JURUSAN_TUNGGAL_CITRA_BAHARI = 'Teknik Komputer dan Jaringan';
+
+  const bersihkanNamaJurusan = (teksKelas, jurusanAsli = '') => {
+    const j = String(jurusanAsli || '').trim();
+    const k = String(teksKelas || '').trim();
+    const tanpaTingkat = k.replace(/^(xii|xi|x|12|11|10)[\s\-_.]*/i, '').trim();
+
+    if (
+      !j ||
+      /smk\s*citra\s*bahari/i.test(j) ||
+      /^(xii|xi|x|12|11|10)$/i.test(j) ||
+      !tanpaTingkat
+    ) {
+      return JURUSAN_TUNGGAL_CITRA_BAHARI;
+    }
+
+    return j;
+  };
+
+  if (typeof window.getJurusanDariKelas === 'function') {
+    window.getJurusanDariKelas = function (kelas, fallback) {
+      return bersihkanNamaJurusan(kelas, fallback);
+    };
+  }
+
+  function perbaikiDOMPiagam() {
+    document.querySelectorAll('[id*="piagam" i] *, [class*="piagam" i] *').forEach(el => {
+      if (el.children.length > 0) return;
+      const txt = (el.textContent || '').trim();
+      if (!txt) return;
+
+      const idOrClass = `${el.id || ''} ${el.className || ''}`.toLowerCase();
+      const prevLabel = (el.previousElementSibling?.textContent || '').toLowerCase();
+      const isFieldJurusan =
+        idOrClass.includes('jurusan') ||
+        idOrClass.includes('kompetensi') ||
+        idOrClass.includes('konsentrasi') ||
+        prevLabel.includes('jurusan') ||
+        prevLabel.includes('kompetensi') ||
+        prevLabel.includes('konsentrasi');
+
+      if (
+        isFieldJurusan &&
+        (/smk\s*citra\s*bahari/i.test(txt) || /^(xii|xi|x|12|11|10)$/i.test(txt))
+      ) {
+        el.textContent = JURUSAN_TUNGGAL_CITRA_BAHARI;
+      }
+    });
+  }
+
+  const observer = new MutationObserver(() => perbaikiDOMPiagam());
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+  window.addEventListener('DOMContentLoaded', perbaikiDOMPiagam);
+  perbaikiDOMPiagam();
+})();
