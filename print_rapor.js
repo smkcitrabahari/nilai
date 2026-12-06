@@ -887,7 +887,7 @@ const RaporPrinter = {
 
           <div class="piagam-desc">
             Atas keberhasilan meraih prestasi akademik dengan memperoleh peringkat
-            <b>${kataPeringkat}</b> di kelas <b>${tingkat}</b> Jurusan <b>${jurusanLengkap}</b>
+            <b>${kataPeringkat}</b> di kelas <b>${tingkat}</b> Jurusan <b>Teknik Komputer dan Jaringan</b><b>${jurusanLengkap}</b>
             pada Semester ${semester} Tahun Ajaran ${tahunAjaran}, dengan total nilai akhir
             <b style="color:#000000;">${totalNilaiTeks}</b> dan rata-rata
             <b style="color:#000000;">${rataNilaiTeks}</b>. Semoga pencapaian ini menjadi motivasi untuk terus
