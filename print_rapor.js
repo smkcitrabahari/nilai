@@ -447,13 +447,13 @@ const RaporPrinter = {
       const kelasTampil = rombelAngka ? `${tingkat} ${rombelAngka}` : tingkat;
       return {
         tingkat: kelasTampil,
-        jurusanLengkap: `${namaJurusan}, SMKN 1 Wakatobi`
+        jurusanLengkap: `${namaJurusan}, SMK Citra Bahari Wakatobi`
       };
     }
 
     return {
       tingkat: raw || '-',
-      jurusanLengkap: 'SMKN 1 Wakatobi'
+      jurusanLengkap: 'SMK Citra Bahari Wakatobi'
     };
   },
 
@@ -694,7 +694,7 @@ const RaporPrinter = {
             <div style="font-size: 15pt; font-weight: bold; letter-spacing: 0.5px;">RAPOR PESERTA DIDIK</div>
             <div style="font-size: 14pt; font-weight: bold; margin-top: 3mm;">SEKOLAH MENENGAH KEJURUAN</div>
             <div style="font-size: 14pt; font-weight: bold; margin-top: 3mm;">(SMK)</div>
-            <img src="logo-sekolah.png" onerror="this.onerror=null;this.src='icon-nilai.png';" alt="Logo SMKN 1 Wakatobi" style="width: 38mm; height: 38mm; object-fit: contain; margin: 14mm auto 0 auto;" />
+            <img src="logo-sekolah.png" onerror="this.onerror=null;this.src='icon-nilai.png';" alt="Logo SMK Citra Bahari Wakatobi" style="width: 38mm; height: 38mm; object-fit: contain; margin: 14mm auto 0 auto;" />
           </div>
 
           <div style="width: 78%; margin: 0 auto;">
@@ -731,16 +731,16 @@ const RaporPrinter = {
           </div>
 
           <table class="biodata-table" style="font-size: 11pt; line-height: 2.1;">
-            <tr><td style="width: 34%;">Nama Sekolah</td><td style="width: 4%;">:</td><td><b>SMKN 1 WAKATOBI</b></td></tr>
-            <tr><td>NPSN / NSS</td><td>:</td><td>40404230 / 401200604001</td></tr>
-            <tr><td>Alamat</td><td>:</td><td>Jl. Menara Waha No.68 Kec. Wangi-Wangi</td></tr>
-            <tr><td></td><td></td><td>Kode Pos 93791 Telp. 085256307754</td></tr>
-            <tr><td>Desa</td><td>:</td><td>Wapia-Pia</td></tr>
-            <tr><td>Kecamatan</td><td>:</td><td>Wangi-Wangi</td></tr>
+            <tr><td style="width: 34%;">Nama Sekolah</td><td style="width: 4%;">:</td><td><b>SMK CITRA BAHARI WAKATOBI</b></td></tr>
+            <tr><td>NPSN / NSS</td><td>:</td><td>40405098 / 123456789123</td></tr>
+            <tr><td>Alamat</td><td>:</td><td>Jl. Pahlawan No.79 Kel. Mandati II</td></tr>
+            <tr><td></td><td></td><td>Kode Pos 93791 Telp. 082228559332</td></tr>
+            <tr><td>Kelurahan</td><td>:</td><td>Mandati II</td></tr>
+            <tr><td>Kecamatan</td><td>:</td><td>Wangi-Wangi Selatan</td></tr>
             <tr><td>Kabupaten/Kota</td><td>:</td><td>Wakatobi</td></tr>
             <tr><td>Provinsi</td><td>:</td><td>Sulawesi Tenggara</td></tr>
-            <tr><td>Website</td><td>:</td><td>www.smknegeri1wakatobi.sch.id</td></tr>
-            <tr><td>Email</td><td>:</td><td>wangiwangismk274@gmail.com</td></tr>
+            <tr><td>Website</td><td>:</td><td>www.smkcitrabahari.sch.id</td></tr>
+            <tr><td>Email</td><td>:</td><td>smkcitrabahari@gmail.com</td></tr>
           </table>
         </div>
         <div class="page-footer">
@@ -863,7 +863,7 @@ const RaporPrinter = {
         <img src="logo-daerah.png" onerror="this.style.visibility='hidden'" alt="Logo Daerah"
           style="position:absolute; top:20mm; left:24mm; width:28mm; height:28mm; object-fit:contain; z-index:6;" />
 
-        <!-- Logo Kanan: SMKN 1 Wakatobi (logo-sekolah.png) -->
+        <!-- Logo Kanan: SMK Citra Bahari Wakatobi (logo-sekolah.png) -->
         <img src="logo-sekolah.png" onerror="this.onerror=null;this.src='icon-nilai.png';" alt="Logo Sekolah"
           style="position:absolute; top:20mm; right:24mm; width:28mm; height:28mm; object-fit:contain; z-index:6;" />
 
@@ -1070,7 +1070,7 @@ Object.assign(RaporPrinter, {
             <div style="font-size:13pt; font-weight:bold; letter-spacing:0.5px;">SMK NEGERI 1 WAKATOBI</div>
             <div style="font-size:8pt;">Jl. Menara Waha No. 68 Kec. Wangi-Wangi, Kab. Wakatobi, Kode Pos 93791 • Website: www.smknegeri1wakatobi.sch.id</div>
           </div>
-          <img src="logo-sekolah.png" onerror="this.onerror=null;this.src='icon-nilai.png';" alt="Logo SMKN 1 Wakatobi" style="width:16mm; height:16mm; object-fit:contain;" />
+          <img src="logo-sekolah.png" onerror="this.onerror=null;this.src='icon-nilai.png';" alt="Logo SMK Citra Bahari Wakatobi" style="width:16mm; height:16mm; object-fit:contain;" />
         </div>
 
         <div style="text-align:center; margin-bottom:5px;">
