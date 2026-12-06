@@ -624,17 +624,17 @@ const RaporPrinter = {
                 Wali Kelas
                 <div style="height:52px;"></div>
                 <b><u>${namaWalas}</u></b><br>
-                NIP. ${nipWalas}
+                NUPTK. ${nipWalas}
               </td>
             </tr>
             <tr>
               <td colspan="3" style="padding-top:18px;">
                 <div style="width:45%; margin-left:38%; text-align:left;">
                   Mengetahui,<br>
-                  Plt. Kepala Sekolah
+                  Kepala Sekolah
                   <div style="height:54px;"></div>
                   <b><u>${kepalaSekolah.nama}</u></b><br>
-                  NIP. ${kepalaSekolah.nip}
+                  NUPTK. ${kepalaSekolah.nip}
                 </div>
               </td>
             </tr>
@@ -790,11 +790,11 @@ const RaporPrinter = {
               Pas Foto<br>3 x 4
             </div>
             <div style="min-width: 62mm;">
-              Wakatobi, ${tglDiterima}<br>
-              Plt. Kepala Sekolah
+              Mandati II, ${tglDiterima}<br>
+              Kepala Sekolah
               <div style="height: 20mm;"></div>
               <b><u>${kepalaSekolah.nama}</u></b><br>
-              NIP. ${kepalaSekolah.nip}
+              NUPTK. ${kepalaSekolah.nip}
             </div>
           </div>
         </div>
@@ -835,7 +835,7 @@ const RaporPrinter = {
       ? `juara${peringkatAngka}.png`
       : 'juara1.png';
 
-    const tanggalTengah = String(opt.tanggalPiagam || 'Wakatobi, 19 Desember 2026').trim();
+    const tanggalTengah = String(opt.tanggalPiagam || 'Mandati II, 19 Desember 2026').trim();
 
     const kepsekNama = opt.kepalaSekolah?.nama || 'NUDDIN MAJIDO, S.Pd., M.Pd.';
     const kepsekNip = opt.kepalaSekolah?.nip || '197712092005021005';
@@ -900,10 +900,10 @@ const RaporPrinter = {
             <!-- Area Tanda Tangan & Logo Juara Tengah -->
             <div class="piagam-sign-grid">
               <div style="text-align:center;">
-                <div class="piagam-sign-role">Plt. Kepala Sekolah,</div>
+                <div class="piagam-sign-role">Kepala Sekolah,</div>
                 <div class="piagam-sign-name">
                   ${kepsekNama}<br>
-                  NIP. ${kepsekNip}
+                  NUPTK. ${kepsekNip}
                 </div>
               </div>
 
@@ -916,7 +916,7 @@ const RaporPrinter = {
                 <div class="piagam-sign-role">Wali Kelas,</div>
                 <div class="piagam-sign-name">
                   ${walasNama}<br>
-                  NIP. ${walasNip}
+                  NUPTK. ${walasNip}
                 </div>
               </div>
             </div>
@@ -1095,17 +1095,17 @@ Object.assign(RaporPrinter, {
             <td style="width:10%;"></td>
             <td style="width:45%; vertical-align:top;">
               Mengetahui,<br>
-              Plt. Kepala Sekolah
+              Kepala Sekolah
               <div style="height:44px;"></div>
               <b><u>${kepsekNama}</u></b><br>
-              NIP. ${kepsekNip}
+              NUPTK. ${kepsekNip}
             </td>
             <td style="width:45%; vertical-align:top; padding-left:18%;">
               ${tglCetak}<br>
               Wali Kelas ${kelas}
               <div style="height:44px;"></div>
               <b><u>${namaWalas}</u></b><br>
-              NIP. ${nipWalas}
+              NUPTK. ${nipWalas}
             </td>
           </tr>
         </table>
