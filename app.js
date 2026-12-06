@@ -4579,39 +4579,26 @@ cariNilaiSiswaUntukMapel = function (tahun, semester, kelas, nisn, kodeMapel, na
     sembunyikan();
   };
 })();
-// ================= SET JURUSAN TUNGGAL PIAGAM SMK CITRA BAHARI WAKATOBI =================
-(function initJurusanTunggalPiagamCitraBahari() {
-  const JURUSAN_TUNGGAL_CITRA_BAHARI = 'Teknik Komputer dan Jaringan';
+// ================= SISIPKAN "JURUSAN TEKNIK KOMPUTER DAN JARINGAN" DI PIAGAM SMK CITRA BAHARI =================
+(function initSisipkanJurusanPiagamCitraBahari() {
+  const NAMA_JURUSAN = 'Teknik Komputer dan Jaringan';
 
-  const bersihkanNamaJurusan = (teksKelas, jurusanAsli = '') => {
-    const j = String(jurusanAsli || '').trim();
-    const k = String(teksKelas || '').trim();
-    const tanpaTingkat = k.replace(/^(xii|xi|x|12|11|10)[\s\-_.]*/i, '').trim();
-
-    if (
-      !j ||
-      /smk\s*citra\s*bahari/i.test(j) ||
-      /^(xii|xi|x|12|11|10)$/i.test(j) ||
-      !tanpaTingkat
-    ) {
-      return JURUSAN_TUNGGAL_CITRA_BAHARI;
-    }
-
-    return j;
-  };
-
-  if (typeof window.getJurusanDariKelas === 'function') {
-    window.getJurusanDariKelas = function (kelas, fallback) {
-      return bersihkanNamaJurusan(kelas, fallback);
-    };
-  }
-
-  function perbaikiDOMPiagam() {
+  function lengkapiTeksPiagam() {
     document.querySelectorAll('[id*="piagam" i] *, [class*="piagam" i] *').forEach(el => {
       if (el.children.length > 0) return;
-      const txt = (el.textContent || '').trim();
-      if (!txt) return;
+      const txt = el.textContent || '';
+      if (!txt.trim()) return;
 
+      // 1. Jika dalam satu kalimat tertulis "Kelas X SMK Citra Bahari..." tanpa kata "Jurusan", sisipkan "Jurusan Teknik Komputer dan Jaringan"
+      if (/kelas\s+(xii|xi|x)\b/i.test(txt) && !/jurusan/i.test(txt)) {
+        el.textContent = txt.replace(
+          /\b(kelas\s+(?:xii|xi|x))\b/i,
+          `$1 Jurusan ${NAMA_JURUSAN}`
+        );
+        return;
+      }
+
+      // 2. Jika kolom/elemen jurusan terpisah namun kosong atau tertulis nama sekolah / tingkat kelas saja
       const idOrClass = `${el.id || ''} ${el.className || ''}`.toLowerCase();
       const prevLabel = (el.previousElementSibling?.textContent || '').toLowerCase();
       const isFieldJurusan =
@@ -4622,19 +4609,20 @@ cariNilaiSiswaUntukMapel = function (tahun, semester, kelas, nisn, kodeMapel, na
         prevLabel.includes('kompetensi') ||
         prevLabel.includes('konsentrasi');
 
+      const trimmed = txt.trim();
       if (
         isFieldJurusan &&
-        (/smk\s*citra\s*bahari/i.test(txt) || /^(xii|xi|x|12|11|10)$/i.test(txt))
+        (/smk\s*citra\s*bahari/i.test(trimmed) || /^(xii|xi|x|12|11|10)$/i.test(trimmed))
       ) {
-        el.textContent = JURUSAN_TUNGGAL_CITRA_BAHARI;
+        el.textContent = NAMA_JURUSAN;
       }
     });
   }
 
-  const observer = new MutationObserver(() => perbaikiDOMPiagam());
+  const observer = new MutationObserver(() => lengkapiTeksPiagam());
   if (document.body) {
     observer.observe(document.body, { childList: true, subtree: true });
   }
-  window.addEventListener('DOMContentLoaded', perbaikiDOMPiagam);
-  perbaikiDOMPiagam();
+  window.addEventListener('DOMContentLoaded', lengkapiTeksPiagam);
+  lengkapiTeksPiagam();
 })();
