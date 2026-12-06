@@ -841,7 +841,7 @@ const RaporPrinter = {
     const kepsekNip = opt.kepalaSekolah?.nip || '197712092005021005';
     const walasNama = opt.waliKelas?.nama_wali_kelas || '........................................';
     const walasNip = opt.waliKelas?.nip_wali_kelas || '-';
-    const nomorSurat = String(opt.nomorSurat || '421.5/100/SMKN.1-WKTB/XII/2026').trim();
+    const nomorSurat = String(opt.nomorSurat || '421.5/087/SMKCBW/XII/2026').trim();
 
     setTimeout(() => this.renderOrnamenSudutCanvas(document), 0);
 
