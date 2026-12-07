@@ -1166,3 +1166,55 @@ Object.assign(RaporPrinter, {
     return pagesHTML;
   }
 });
+// ================= PENGATURAN PERATAAN KOLOM NO, MATA PELAJARAN, DAN NILAI RAPOR =================
+(function initPerataanKolomRapor() {
+  function terapkanPerataanRapor(doc) {
+    if (!doc) return;
+    doc.querySelectorAll('table').forEach(tbl => {
+      const teksTabel = tbl.textContent || '';
+      if (!/Kelompok\s+Mata\s+Pelajaran\s+(Umum|Kejuruan)/i.test(teksTabel)) return;
+
+      tbl.querySelectorAll('tbody tr, tr').forEach(tr => {
+        const cells = tr.querySelectorAll('td');
+        // Baris mata pelajaran reguler: [0]=No, [1]=Mata Pelajaran, [2]=Nilai Akhir, [3]=Capaian Kompetensi
+        if (cells.length >= 4 && !cells[1].hasAttribute('colspan')) {
+          // 1. Nomor Urut: rata tengah vertikal & rata tengah horizontal
+          cells[0].style.setProperty('text-align', 'center', 'important');
+          cells[0].style.setProperty('vertical-align', 'middle', 'important');
+
+          // 2. Nama Mata Pelajaran: rata tengah vertikal & rata kiri
+          cells[1].style.setProperty('text-align', 'left', 'important');
+          cells[1].style.setProperty('vertical-align', 'middle', 'important');
+
+          // 3. Nilai Akhir: rata tengah vertikal & rata tengah horizontal
+          cells[2].style.setProperty('text-align', 'center', 'important');
+          cells[2].style.setProperty('vertical-align', 'middle', 'important');
+        }
+      });
+    });
+  }
+
+  // Jalankan pada halaman pratinjau utama
+  const runMain = () => terapkanPerataanRapor(document);
+  if (document.body) {
+    new MutationObserver(runMain).observe(document.body, { childList: true, subtree: true });
+  }
+  window.addEventListener('DOMContentLoaded', runMain);
+  runMain();
+
+  // Jalankan jika mencetak melalui jendela baru (window.open)
+  const _origOpen = window.open;
+  window.open = function (...args) {
+    const win = _origOpen.apply(this, args);
+    if (win) {
+      [50, 150, 400, 800].forEach(delay => {
+        setTimeout(() => {
+          try {
+            if (win.document) terapkanPerataanRapor(win.document);
+          } catch (e) {}
+        }, delay);
+      });
+    }
+    return win;
+  };
+})();
